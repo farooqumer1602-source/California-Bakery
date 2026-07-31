@@ -1,0 +1,319 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Your Cart | Artisan Bloom Bakery</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-tint": "#77574d",
+                    "tertiary-fixed-dim": "#b1ccc9",
+                    "outline": "#827470",
+                    "on-primary": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "surface-container": "#f4ecea",
+                    "background": "#fff8f6",
+                    "error": "#ba1a1a",
+                    "surface-variant": "#e9e1df",
+                    "on-secondary": "#ffffff",
+                    "surface-dim": "#e0d8d6",
+                    "inverse-primary": "#e7bdb1",
+                    "surface-container-highest": "#e9e1df",
+                    "secondary-fixed": "#ffdea5",
+                    "surface-container-low": "#faf2f0",
+                    "surface": "#fff8f6",
+                    "outline-variant": "#d4c3be",
+                    "tertiary-container": "#334b49",
+                    "on-secondary-fixed": "#261900",
+                    "on-primary-fixed": "#2c160e",
+                    "on-primary-fixed-variant": "#5d4037",
+                    "on-primary-container": "#d4ada1",
+                    "on-tertiary-fixed-variant": "#334b49",
+                    "on-surface-variant": "#504441",
+                    "inverse-on-surface": "#f7efed",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-fixed": "#ffdbd0",
+                    "primary-fixed-dim": "#e7bdb1",
+                    "on-surface": "#1e1b1a",
+                    "error-container": "#ffdad6",
+                    "primary-container": "#5d4037",
+                    "secondary-fixed-dim": "#e9c176",
+                    "on-secondary-container": "#785a1a",
+                    "tertiary-fixed": "#cde8e5",
+                    "primary": "#442a22",
+                    "on-tertiary-container": "#a0bab7",
+                    "surface-container-high": "#efe6e4",
+                    "on-error": "#ffffff",
+                    "on-tertiary-fixed": "#061f1e",
+                    "on-secondary-fixed-variant": "#5d4201",
+                    "on-error-container": "#93000a",
+                    "on-background": "#1e1b1a",
+                    "tertiary": "#1c3433",
+                    "secondary-container": "#fed488",
+                    "surface-bright": "#fff8f6",
+                    "inverse-surface": "#33302e",
+                    "secondary": "#775a19"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "64px",
+                    "gutter": "24px",
+                    "container-max": "1200px",
+                    "section-gap": "80px",
+                    "base": "8px",
+                    "margin-mobile": "20px"
+            },
+            "fontFamily": {
+                    "label-sm": ["Montserrat"],
+                    "label-md": ["Montserrat"],
+                    "headline-display": ["Playfair Display"],
+                    "headline-lg-mobile": ["Playfair Display"],
+                    "headline-lg": ["Playfair Display"],
+                    "body-lg": ["Montserrat"],
+                    "headline-md": ["Playfair Display"],
+                    "body-md": ["Montserrat"]
+            },
+            "fontSize": {
+                    "label-sm": ["12px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                    "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-display": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .soft-shadow {
+            box-shadow: 0 4px 20px -2px rgba(93, 64, 55, 0.08);
+        }
+        .bakers-note {
+            transform: rotate(-1deg);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/95 dark:bg-surface/95 backdrop-blur-md shadow-sm">
+<nav class="fixed top-0 w-full z-50 bg-surface/95 backdrop-blur-md shadow-sm h-20">
+<div class="max-w-[1200px] mx-auto px-margin-mobile md:px-margin-desktop flex justify-between items-center h-full">
+<a class="font-headline-md text-headline-md text-primary font-bold" href="Home.html">California Bakery</a>
+<div class="hidden md:flex gap-8 items-center">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors duration-300" href="Home.html">Home</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors duration-300" href="About.html">About</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors duration-300" href="Menu.html">Menu</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors duration-300" href="Gallery.html">Gallery</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors duration-300" href="Contact.html">Contact</a>
+</div>
+<div class="flex items-center gap-4">
+<a class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors" href="Cart.html">shopping_bag</a>
+<a class="bg-primary text-on-primary px-6 py-2.5 rounded-full font-label-md hover:scale-95 duration-200 transition-transform shadow-md" href="Ordernow.html">Order Now</a>
+</div>
+</div>
+</nav>
+</header>
+<main class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-12 md:py-section-gap mt-20">
+<h1 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary mb-12">Your Shopping Cart</h1>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+<!-- Cart Items List -->
+<div class="lg:col-span-8 space-y-8">
+<!-- Item 1 -->
+<div class="flex flex-col sm:flex-row gap-6 p-6 bg-surface-container-low rounded-xl soft-shadow border border-surface-variant group">
+<div class="w-full sm:w-32 h-32 rounded-lg overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A macro shot of a crusty, golden-brown artisanal sourdough bread loaf with beautiful scoring marks, resting on a rustic linen cloth. The lighting is warm and natural, evoking a high-end California morning bakery vibe with soft focus in the background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDSqgCFGRoYmduuyeCHGPN2VNXYmx9w3nvO2DjSLmpaS9fKp8vJFwjwks_0CkcaHoKdNsOgJ8_FKOv6R_hekAVql8bpQ9OtoXxKSbC0MsJMg4KF5T1dnQ8GZU7vfl8femRvGy6lNqwnbM7aMe3XTEoRefXjD1gfzeMszTid4kIJ9jnogmzMb_Rd7q5D6KyN1zf5WqxSxCxypSXHHk8T8q18siODlB8OETp876Hzkpcnoi-J8btGOlhDtg">
+</div>
+<div class="flex-grow flex flex-col justify-between py-1">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-headline-md text-headline-md text-primary mb-1">Heritage Sourdough</h3>
+<p class="font-body-md text-on-surface-variant italic">24-hour slow ferment</p>
+</div>
+<button class="text-on-surface-variant hover:text-error transition-colors p-1">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+<div class="flex justify-between items-end mt-4">
+<div class="flex items-center bg-surface-container-highest rounded-full px-2 py-1">
+<button class="w-8 h-8 flex items-center justify-center text-primary hover:bg-surface-variant rounded-full transition-colors">-</button>
+<span class="px-4 font-label-md text-label-md text-primary">1</span>
+<button class="w-8 h-8 flex items-center justify-center text-primary hover:bg-surface-variant rounded-full transition-colors">+</button>
+</div>
+<span class="font-headline-md text-headline-md text-primary">$12.00</span>
+</div>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="flex flex-col sm:flex-row gap-6 p-6 bg-surface-container-low rounded-xl soft-shadow border border-surface-variant group">
+<div class="w-full sm:w-32 h-32 rounded-lg overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Close-up of flaky, butter-rich croissants with a perfect honeycomb structure inside, displayed on a clean white ceramic plate. Sun-drenched kitchen setting with long shadows, high-end food photography style focusing on the crisp textures and golden hues." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC58WaOLjG_peISjs2sL4_xOJtXPapGFXEGmqRvMPcuCedKXBkkuyXtY4FyJCS7pJaRcbJRRDIy8DlsQ-yfr2qKAPw0UdAOR3Aepl2-chVoqqngJJtPQsxbrkivMXcX3c32xy2omQWBOOQPWY-mhv18H4H5RhtubIJFHXm6e6BXwQprG3qJMqTHiKcjRj3xrzKikgeTqvvAJVB-SlPHxc9RQBQ67zixED1zesX7Afj2NJBG_OET4vaDsw">
+</div>
+<div class="flex-grow flex flex-col justify-between py-1">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-headline-md text-headline-md text-primary mb-1">Honey Butter Croissants</h3>
+<p class="font-body-md text-on-surface-variant italic">Box of 2, French-style pastry</p>
+</div>
+<button class="text-on-surface-variant hover:text-error transition-colors p-1">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+<div class="flex justify-between items-end mt-4">
+<div class="flex items-center bg-surface-container-highest rounded-full px-2 py-1">
+<button class="w-8 h-8 flex items-center justify-center text-primary hover:bg-surface-variant rounded-full transition-colors">-</button>
+<span class="px-4 font-label-md text-label-md text-primary">2</span>
+<button class="w-8 h-8 flex items-center justify-center text-primary hover:bg-surface-variant rounded-full transition-colors">+</button>
+</div>
+<span class="font-headline-md text-headline-md text-primary">$16.00</span>
+</div>
+</div>
+</div>
+<!-- Baker's Note Special Component -->
+<div class="bakers-note bg-secondary-container text-on-secondary-container p-6 rounded-xl border-2 border-dashed border-secondary/30 mt-12">
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-secondary">auto_awesome</span>
+<div>
+<p class="font-headline-md text-headline-md mb-2">Baker's Note</p>
+<p class="font-body-md italic">"Our doughs take time to reach perfection. Orders placed before 4 PM will be ready for fresh pick-up or delivery by 8 AM tomorrow morning. Enjoy the slow-crafted difference."</p>
+</div>
+</div>
+</div>
+<div class="pt-8">
+<a class="flex items-center gap-2 text-primary font-label-md hover:translate-x-[-4px] transition-transform" href="Ordernow.html">
+<span class="material-symbols-outlined">arrow_back</span>
+                        Continue Shopping
+                    </a>
+</div>
+</div>
+<!-- Summary Sidebar -->
+<aside class="lg:col-span-4 sticky top-28">
+<div class="bg-surface-container-lowest p-8 rounded-xl border border-outline-variant soft-shadow">
+<h2 class="font-headline-md text-headline-md text-primary mb-8 border-b border-surface-variant pb-4">Order Summary</h2>
+<div class="space-y-4 mb-8">
+<div class="flex justify-between font-body-md text-on-surface-variant">
+<span class="">Subtotal</span>
+<span class="">$28.00</span>
+</div>
+<div class="flex justify-between font-body-md text-on-surface-variant">
+<span class="">Delivery Fee</span>
+<span class="">$5.00</span>
+</div>
+<div class="flex justify-between font-body-md text-on-surface-variant">
+<span class="">Estimated Tax</span>
+<span class="">$2.45</span>
+</div>
+</div>
+<!-- Discount Code -->
+<div class="mb-8">
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-2 ml-1">DISCOUNT CODE</label>
+<div class="flex gap-2">
+<input class="flex-grow bg-background border-b border-outline-variant focus:border-primary focus:ring-0 px-2 py-2 font-body-md outline-none transition-colors" placeholder="BLOOM10" type="text">
+<button class="bg-surface-container px-4 py-2 rounded-lg font-label-md text-primary hover:bg-surface-variant transition-colors">Apply</button>
+</div>
+</div>
+<div class="flex justify-between items-end border-t border-surface-variant pt-6 mb-10">
+<span class="font-headline-md text-headline-md text-primary">Total</span>
+<span class="font-headline-display text-[28px] text-primary">$35.45</span>
+</div>
+<a href="Checkout.html" class="w-full bg-primary text-on-primary py-4 rounded-full font-label-md text-label-md hover:bg-primary-container transition-all active:scale-[0.98] mb-4 shadow-md flex items-center justify-center">
+                        Proceed to Checkout
+                    </a>
+<button class="w-full border border-primary text-primary py-4 rounded-full font-label-md text-label-md hover:bg-surface-container transition-all active:scale-[0.98]">
+                        Gift this Cart
+                    </button>
+<div class="mt-8 flex items-center justify-center gap-3 text-on-surface-variant opacity-60">
+<span class="material-symbols-outlined text-[20px]">lock</span>
+<span class="text-label-sm font-label-sm uppercase tracking-widest">Secure Checkout</span>
+</div>
+</div>
+</aside>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-high border-t border-outline-variant">
+<div class="max-w-[1200px] mx-auto px-margin-mobile md:px-margin-desktop py-section-gap grid grid-cols-1 md:grid-cols-4 gap-gutter">
+<div class="col-span-1 md:col-span-1">
+<a class="font-headline-lg text-headline-lg text-primary mb-6 block" href="#">California Bakery</a>
+<p class="text-on-surface-variant mb-6 font-body-md">Artisanal Craft, Modern Sophistication. Serving the community since 1994.</p>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-full border border-outline flex items-center justify-center hover:bg-primary hover:text-white transition-all" href="#">
+<span class="material-symbols-outlined text-sm">qr_code_2</span>
+</a>
+<a class="w-10 h-10 rounded-full border border-outline flex items-center justify-center hover:bg-primary hover:text-white transition-all" href="#">
+<span class="material-symbols-outlined text-sm">camera</span>
+</a>
+</div>
+</div>
+<div>
+<h4 class="font-label-md text-primary mb-6 uppercase tracking-widest">Links</h4>
+<ul class="space-y-4">
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Service</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Shipping Info</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Careers</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-md text-primary mb-6 uppercase tracking-widest">Hours</h4>
+<ul class="space-y-2 text-on-surface-variant">
+<li class="flex justify-between"><span>Mon - Fri</span> <span>7:00 - 18:00</span></li>
+<li class="flex justify-between"><span>Saturday</span> <span>8:00 - 17:00</span></li>
+<li class="flex justify-between"><span>Sunday</span> <span>8:00 - 15:00</span></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-md text-primary mb-6 uppercase tracking-widest">Location</h4>
+<p class="text-on-surface-variant mb-4">124 Baker Street, <br/>Los Angeles, CA 90210</p>
+<div class="h-32 w-full rounded-lg bg-surface-container overflow-hidden">
+<div class="w-full h-full bg-cover bg-center grayscale opacity-60" data-location="Los Angeles" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCZHrBM8nzs7arqH4gCodF8A0C1mPS2TGRzy-3Q54ALiAsD9s89htV4gBllk4SpNUb3o8g9w5XsVmVyxQjB3ow3lwzI90gRT8fPrTha2ZEMuHD6iozelmF2_bGrUDxtdKNJAS5e4DdG5ad-3W1KkUOBxmDQgzRGdx4acSlXfH5Qa8speeNyP1uPSDncYoU5uoc3Hm7-IslzLB14borTGdkGJwB0OLvgByKL0b_eTWMp7rHC0x6Q4fcMYQ')"></div>
+</div>
+</div>
+</div>
+<div class="max-w-[1200px] mx-auto px-margin-mobile md:px-margin-desktop py-8 border-t border-outline-variant/30 text-center text-on-surface-variant text-sm">
+            © 2024 California Bakery. Artisanal Craft, Modern Sophistication.
+        </div>
+</footer>
+<script>
+        // Simple scroll reveal interaction
+        document.addEventListener('DOMContentLoaded', () => {
+            const observerOptions = {
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('opacity-100', 'translate-y-0');
+                        entry.target.classList.remove('opacity-0', 'translate-y-10');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('section').forEach(section => {
+                section.classList.add('transition-all', 'duration-1000', 'opacity-0', 'translate-y-10');
+                observer.observe(section);
+            });
+        });
+    </script>
+</body></html>

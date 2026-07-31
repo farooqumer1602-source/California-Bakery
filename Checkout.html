@@ -1,0 +1,391 @@
+<!DOCTYPE html><html class="scroll-smooth" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Checkout | Artisan Bloom Bakery</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&amp;family=Montserrat:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "surface-tint": "#77574d",
+                "tertiary-fixed-dim": "#b1ccc9",
+                "outline": "#827470",
+                "on-primary": "#ffffff",
+                "on-tertiary": "#ffffff",
+                "surface-container": "#f4ecea",
+                "background": "#fff8f6",
+                "error": "#ba1a1a",
+                "surface-variant": "#e9e1df",
+                "on-secondary": "#ffffff",
+                "surface-dim": "#e0d8d6",
+                "inverse-primary": "#e7bdb1",
+                "surface-container-highest": "#e9e1df",
+                "secondary-fixed": "#ffdea5",
+                "surface-container-low": "#faf2f0",
+                "surface": "#fff8f6",
+                "outline-variant": "#d4c3be",
+                "tertiary-container": "#334b49",
+                "on-secondary-fixed": "#261900",
+                "on-primary-fixed": "#2c160e",
+                "on-primary-fixed-variant": "#5d4037",
+                "on-primary-container": "#d4ada1",
+                "on-tertiary-fixed-variant": "#334b49",
+                "on-surface-variant": "#504441",
+                "inverse-on-surface": "#f7efed",
+                "surface-container-lowest": "#ffffff",
+                "primary-fixed": "#ffdbd0",
+                "primary-fixed-dim": "#e7bdb1",
+                "on-surface": "#1e1b1a",
+                "error-container": "#ffdad6",
+                "primary-container": "#5d4037",
+                "secondary-fixed-dim": "#e9c176",
+                "on-secondary-container": "#785a1a",
+                "tertiary-fixed": "#cde8e5",
+                "primary": "#442a22",
+                "on-tertiary-container": "#a0bab7",
+                "surface-container-high": "#efe6e4",
+                "on-error": "#ffffff",
+                "on-tertiary-fixed": "#061f1e",
+                "on-secondary-fixed-variant": "#5d4201",
+                "on-error-container": "#93000a",
+                "on-background": "#1e1b1a",
+                "tertiary": "#1c3433",
+                "secondary-container": "#fed488",
+                "surface-bright": "#fff8f6",
+                "inverse-surface": "#33302e",
+                "secondary": "#775a19"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+            },
+            "spacing": {
+                "margin-desktop": "64px",
+                "gutter": "24px",
+                "container-max": "1200px",
+                "section-gap": "80px",
+                "base": "8px",
+                "margin-mobile": "20px"
+            },
+            "fontFamily": {
+                "label-sm": ["Montserrat"],
+                "label-md": ["Montserrat"],
+                "headline-display": ["Playfair Display"],
+                "headline-lg-mobile": ["Playfair Display"],
+                "headline-lg": ["Playfair Display"],
+                "body-lg": ["Montserrat"],
+                "headline-md": ["Playfair Display"],
+                "body-md": ["Montserrat"]
+            },
+            "fontSize": {
+                "label-sm": ["12px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                "headline-display": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                "headline-lg-mobile": ["28px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                "headline-lg": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .form-input-minimal {
+            @apply bg-transparent border-0 border-b border-outline-variant focus:ring-0 focus:border-primary transition-colors py-3 px-0 w-full font-body-md text-on-surface;
+        }
+        .step-inactive { @apply opacity-40 pointer-events-none grayscale; }
+        .tab-active { @apply bg-primary text-on-primary; }
+        .tab-inactive { @apply bg-surface-container text-on-surface-variant hover:bg-surface-variant; }
+    </style>
+</head>
+<body class="bg-background text-on-surface selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/95 dark:bg-surface/95 backdrop-blur-md shadow-sm">
+<nav class="fixed top-0 w-full z-50 bg-surface/95 backdrop-blur-md shadow-sm h-20">
+<div class="max-w-[1200px] mx-auto px-margin-mobile md:px-margin-desktop flex justify-between items-center h-full">
+<a class="font-headline-md text-headline-md text-primary font-bold" href="Home.html">California Bakery</a>
+<div class="hidden md:flex gap-8 items-center">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors duration-300" href="Home.html">Home</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors duration-300" href="About.html">About</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors duration-300" href="Menu.html">Menu</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors duration-300" href="Gallery.html">Gallery</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors duration-300" href="Contact.html">Contact</a>
+</div>
+<div class="flex items-center gap-4">
+<a class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors" href="Cart.html">shopping_bag</a>
+<a class="bg-primary text-on-primary px-6 py-2.5 rounded-full font-label-md hover:scale-95 duration-200 transition-transform shadow-md" href="Ordernow.html">Order Now</a>
+</div>
+</div>
+</nav>
+</header>
+<main class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-12 mt-20">
+<div class="mb-10">
+<h1 class="font-headline-display text-headline-display text-primary">Checkout</h1>
+<p class="font-body-md text-on-surface-variant mt-2">Finalize your order for handcrafted delights.</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+<!-- Left Column: Checkout Forms -->
+<div class="lg:col-span-7 space-y-12">
+<!-- Section 1: Customer Info -->
+<section id="step-1" style="opacity: 1; transform: translateY(0px); transition: 0.6s cubic-bezier(0.22, 1, 0.36, 1);">
+<div class="flex items-center gap-4 mb-6">
+<span class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-label-md">1</span>
+<h2 class="font-headline-md text-headline-md">Customer Information</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6 bg-surface-container-low p-8 rounded-xl shadow-sm border border-outline-variant/30">
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-on-surface-variant uppercase tracking-wider">Full Name</label>
+<input class="form-input-minimal" placeholder="Julianne Smith" type="text">
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-on-surface-variant uppercase tracking-wider">Email Address</label>
+<input class="form-input-minimal" placeholder="julianne@example.com" type="email">
+</div>
+<div class="flex flex-col gap-1 md:col-span-2">
+<label class="font-label-sm text-on-surface-variant uppercase tracking-wider">Phone Number</label>
+<input class="form-input-minimal" placeholder="+1 (555) 000-0000" type="tel">
+</div>
+</div>
+</section>
+<!-- Section 2: Delivery & Logistics -->
+<section id="step-2" style="opacity: 1; transform: translateY(0px); transition: 0.6s cubic-bezier(0.22, 1, 0.36, 1);">
+<div class="flex items-center gap-4 mb-6">
+<span class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-label-md">2</span>
+<h2 class="font-headline-md text-headline-md">Fulfillment Details</h2>
+</div>
+<div class="bg-surface-container-low p-8 rounded-xl shadow-sm border border-outline-variant/30 space-y-8">
+<!-- Delivery/Pickup Toggle -->
+<div class="flex p-1 bg-surface-container rounded-full w-full max-w-sm">
+<button class="flex-1 py-2 px-4 rounded-full font-label-md transition-all tab-active" id="toggle-delivery">Delivery</button>
+<button class="flex-1 py-2 px-4 rounded-full font-label-md transition-all tab-inactive" id="toggle-pickup">Pickup</button>
+</div>
+<div class="space-y-6" id="delivery-fields">
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-on-surface-variant uppercase tracking-wider">Delivery Address</label>
+<input class="form-input-minimal" placeholder="123 Ocean Blvd, Santa Monica, CA" type="text">
+</div>
+<div class="grid grid-cols-2 gap-8">
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-on-surface-variant uppercase tracking-wider">Preferred Date</label>
+<input class="form-input-minimal" type="date">
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-on-surface-variant uppercase tracking-wider">Preferred Time</label>
+<select class="form-input-minimal bg-transparent appearance-none">
+<option>09:00 AM - 11:00 AM</option>
+<option>11:00 AM - 01:00 PM</option>
+<option>01:00 PM - 03:00 PM</option>
+<option>03:00 PM - 05:00 PM</option>
+</select>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-on-surface-variant uppercase tracking-wider">Baker's Notes</label>
+<textarea class="form-input-minimal resize-none" placeholder="Any special requests or dietary notes..." rows="2"></textarea>
+</div>
+</div>
+</section>
+<!-- Section 3: Payment -->
+<section id="step-3" style="opacity: 1; transform: translateY(0px); transition: 0.6s cubic-bezier(0.22, 1, 0.36, 1);">
+<div class="flex items-center gap-4 mb-6">
+<span class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-label-md">3</span>
+<h2 class="font-headline-md text-headline-md">Payment Method</h2>
+</div>
+<div class="bg-surface-container-low p-8 rounded-xl shadow-sm border border-outline-variant/30 space-y-6">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<label class="relative flex items-center justify-center p-4 border border-outline-variant rounded-lg cursor-pointer hover:bg-surface-variant transition-colors has-[:checked]:border-primary has-[:checked]:bg-primary/5">
+<input checked="" class="sr-only" name="payment" type="radio">
+<div class="flex flex-col items-center gap-2">
+<span class="material-symbols-outlined text-primary">credit_card</span>
+<span class="font-label-md">Card</span>
+</div>
+</label>
+<label class="relative flex items-center justify-center p-4 border border-outline-variant rounded-lg cursor-pointer hover:bg-surface-variant transition-colors has-[:checked]:border-primary has-[:checked]:bg-primary/5">
+<input class="sr-only" name="payment" type="radio">
+<div class="flex flex-col items-center gap-2">
+<span class="material-symbols-outlined text-primary">file_download</span>
+<span class="font-label-md">Apple Pay</span>
+</div>
+</label>
+<label class="relative flex items-center justify-center p-4 border border-outline-variant rounded-lg cursor-pointer hover:bg-surface-variant transition-colors has-[:checked]:border-primary has-[:checked]:bg-primary/5">
+<input class="sr-only" name="payment" type="radio">
+<div class="flex flex-col items-center gap-2">
+<span class="material-symbols-outlined text-primary">google</span>
+<span class="font-label-md">Google Pay</span>
+</div>
+</label>
+</div>
+<div class="space-y-4 pt-4 border-t border-outline-variant/20">
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-on-surface-variant uppercase tracking-wider">Card Number</label>
+<input class="form-input-minimal" placeholder="XXXX XXXX XXXX XXXX" type="text">
+</div>
+<div class="grid grid-cols-2 gap-8">
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-on-surface-variant uppercase tracking-wider">Expiry</label>
+<input class="form-input-minimal" placeholder="MM/YY" type="text">
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-on-surface-variant uppercase tracking-wider">CVC</label>
+<input class="form-input-minimal" placeholder="000" type="text">
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Baker's Note Specialty Component -->
+<div class="p-8 bg-secondary-container rounded-xl relative overflow-hidden">
+<div class="absolute -right-4 -top-4 opacity-10 rotate-12">
+<span class="material-symbols-outlined text-8xl" style="font-variation-settings: 'FILL' 1;">restaurant</span>
+</div>
+<p class="font-headline-md text-on-secondary-container mb-2">The Baker’s Note</p>
+<p class="font-body-md text-on-secondary-container italic leading-relaxed">
+                        "Each loaf and pastry is handcrafted on the morning of your scheduled pickup or delivery. We use heritage grains and organic California citrus to ensure every bite captures the golden essence of our coastline. Thank you for choosing artisan craft."
+                    </p>
+</div>
+</div>
+<!-- Right Column: Sticky Order Summary -->
+<div class="lg:col-span-5 sticky top-24">
+<div class="bg-surface-container-high rounded-2xl p-8 shadow-md border border-outline-variant/20">
+<h3 class="font-headline-md text-headline-md mb-8">Order Summary</h3>
+<div class="space-y-6 mb-8 max-h-96 overflow-y-auto pr-2 custom-scrollbar">
+<!-- Item 1 -->
+<div class="flex gap-4">
+<div class="w-20 h-20 rounded-lg overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="A beautiful, close-up photograph of a sourdough boule with a crisp, dark golden-brown crust and a dusting of flour. The lighting is warm and directional, casting soft shadows on a rustic wooden surface. The background is a clean, minimalist bakery scene." src="https://lh3.googleusercontent.com/aida-public/AB6AXuANIHK3mlyXWHKwOveW0Sw7IY6kjcFJ3y-rz5ucFdLgUd9ZBwdcfpgg40RN6js65O2SKg8Gntx289r3VnMA0vyR9I_8dgHWgG2zsQlq3g5SBrtQi2ett5lyHHdbBjYmNV3ZY4NAjfAfuJyYxBgejSluEKmo42REfzDsnAc4b6oytcq8GbHumDwa2NrURatuLJqAy8b9bwe_klYabGHi5boBObzv2RD5A5f0jayYi4iK0N2jvJXjgYsMiw">
+</div>
+<div class="flex-1 flex flex-col justify-between">
+<div class="flex justify-between">
+<p class="font-label-md text-on-surface">Artisan Sourdough Boule</p>
+<p class="font-label-md text-primary">$12.00</p>
+</div>
+<p class="text-on-surface-variant font-label-sm">Qty: 1</p>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="flex gap-4">
+<div class="w-20 h-20 rounded-lg overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="A high-end pastry shot of a flaky, golden-brown almond croissant topped with toasted almond slivers and a light dusting of powdered sugar. Soft morning sunlight highlights the delicate layers. The style is editorial, minimalist, and luxury-focused." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBS8OjoL4-idO_ZIpWGC_k4mCT1HZIqizYAEkH_4mxPdlU9hFdEwXP5sfWSPeyPZt_xbf1_ZfqEO5Wc-jSpjWo_QLrhkKpONjFzozM5behoGZu18XMD3hQu3r5jfpEG4axJN8vNGtrOcEsnYhV_xs0CE1AQgMQ0QIkob0hJvsYQU8-xtN25tAjuryJUcKXFcIHJLuNISRiTlFhJmsPt2coDzO_Ari3lmkyeCFg5Ykma5kOz9b26OyFhjg">
+</div>
+<div class="flex-1 flex flex-col justify-between">
+<div class="flex justify-between">
+<p class="font-label-md text-on-surface">Almond Croissant Box (4)</p>
+<p class="font-label-md text-primary">$24.00</p>
+</div>
+<p class="text-on-surface-variant font-label-sm">Qty: 1</p>
+</div>
+</div>
+</div>
+<!-- Financials -->
+<div class="space-y-3 pt-6 border-t border-outline-variant/30">
+<div class="flex justify-between text-on-surface-variant">
+<p class="font-body-md">Subtotal</p>
+<p class="font-body-md">$36.00</p>
+</div>
+<div class="flex justify-between text-on-surface-variant">
+<p class="font-body-md">Delivery Fee</p>
+<p class="font-body-md">$5.00</p>
+</div>
+<div class="flex justify-between text-on-surface-variant">
+<p class="font-body-md">Estimated Tax</p>
+<p class="font-body-md">$3.24</p>
+</div>
+<div class="flex justify-between pt-4 mt-2 border-t border-outline-variant/50">
+<p class="font-headline-md text-on-surface">Total</p>
+<p class="font-headline-md text-primary">$44.24</p>
+</div>
+</div>
+<a class="w-full mt-8 py-4 bg-primary text-on-primary rounded-full font-label-md hover:opacity-90 active:scale-[0.98] transition-all flex items-center justify-center gap-2" href="Confirmation.html">
+                        Place Order
+                        <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</a>
+<p class="text-center text-on-surface-variant font-label-sm mt-6 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[14px]">lock</span>
+                        Secure SSL Encryption
+                    </p>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-high border-t border-outline-variant">
+<div class="max-w-[1200px] mx-auto px-margin-mobile md:px-margin-desktop py-section-gap grid grid-cols-1 md:grid-cols-4 gap-gutter">
+<div class="col-span-1 md:col-span-1">
+<a class="font-headline-lg text-headline-lg text-primary mb-6 block" href="#">California Bakery</a>
+<p class="text-on-surface-variant mb-6 font-body-md">Artisanal Craft, Modern Sophistication. Serving the community since 1994.</p>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-full border border-outline flex items-center justify-center hover:bg-primary hover:text-white transition-all" href="#">
+<span class="material-symbols-outlined text-sm">qr_code_2</span>
+</a>
+<a class="w-10 h-10 rounded-full border border-outline flex items-center justify-center hover:bg-primary hover:text-white transition-all" href="#">
+<span class="material-symbols-outlined text-sm">camera</span>
+</a>
+</div>
+</div>
+<div>
+<h4 class="font-label-md text-primary mb-6 uppercase tracking-widest">Links</h4>
+<ul class="space-y-4">
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Service</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Shipping Info</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Careers</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-md text-primary mb-6 uppercase tracking-widest">Hours</h4>
+<ul class="space-y-2 text-on-surface-variant">
+<li class="flex justify-between"><span>Mon - Fri</span> <span>7:00 - 18:00</span></li>
+<li class="flex justify-between"><span>Saturday</span> <span>8:00 - 17:00</span></li>
+<li class="flex justify-between"><span>Sunday</span> <span>8:00 - 15:00</span></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-md text-primary mb-6 uppercase tracking-widest">Location</h4>
+<p class="text-on-surface-variant mb-4">124 Baker Street, <br/>Los Angeles, CA 90210</p>
+<div class="h-32 w-full rounded-lg bg-surface-container overflow-hidden">
+<div class="w-full h-full bg-cover bg-center grayscale opacity-60" data-location="Los Angeles" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCZHrBM8nzs7arqH4gCodF8A0C1mPS2TGRzy-3Q54ALiAsD9s89htV4gBllk4SpNUb3o8g9w5XsVmVyxQjB3ow3lwzI90gRT8fPrTha2ZEMuHD6iozelmF2_bGrUDxtdKNJAS5e4DdG5ad-3W1KkUOBxmDQgzRGdx4acSlXfH5Qa8speeNyP1uPSDncYoU5uoc3Hm7-IslzLB14borTGdkGJwB0OLvgByKL0b_eTWMp7rHC0x6Q4fcMYQ')"></div>
+</div>
+</div>
+</div>
+<div class="max-w-[1200px] mx-auto px-margin-mobile md:px-margin-desktop py-8 border-t border-outline-variant/30 text-center text-on-surface-variant text-sm">
+            © 2024 California Bakery. Artisanal Craft, Modern Sophistication.
+        </div>
+</footer>
+<script>
+        // Simple scroll reveal interaction
+        document.addEventListener('DOMContentLoaded', () => {
+            const observerOptions = {
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('opacity-100', 'translate-y-0');
+                        entry.target.classList.remove('opacity-0', 'translate-y-10');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('section').forEach(section => {
+                section.classList.add('transition-all', 'duration-1000', 'opacity-0', 'translate-y-10');
+                observer.observe(section);
+            });
+        });
+    </script>
+</body></html>

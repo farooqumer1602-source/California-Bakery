@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Gallery | California Bakery</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-fixed-variant": "#334b49",
+                    "on-secondary-fixed-variant": "#5d4201",
+                    "secondary": "#775a19",
+                    "inverse-on-surface": "#f7efed",
+                    "tertiary-fixed": "#cde8e5",
+                    "primary-fixed": "#ffdbd0",
+                    "on-surface-variant": "#504441",
+                    "tertiary-fixed-dim": "#b1ccc9",
+                    "surface-tint": "#77574d",
+                    "on-secondary-fixed": "#261900",
+                    "surface-container-lowest": "#ffffff",
+                    "outline-variant": "#d4c3be",
+                    "surface-container-low": "#faf2f0",
+                    "surface-container-high": "#efe6e4",
+                    "on-secondary-container": "#785a1a",
+                    "error-container": "#ffdad6",
+                    "on-secondary": "#ffffff",
+                    "on-surface": "#1e1b1a",
+                    "secondary-fixed": "#ffdea5",
+                    "secondary-container": "#fed488",
+                    "on-tertiary-fixed": "#061f1e",
+                    "on-primary-fixed": "#2c160e",
+                    "tertiary-container": "#334b49",
+                    "tertiary": "#1c3433",
+                    "on-error": "#ffffff",
+                    "primary-container": "#5d4037",
+                    "on-primary": "#ffffff",
+                    "on-primary-container": "#d4ada1",
+                    "surface-dim": "#e0d8d6",
+                    "error": "#ba1a1a",
+                    "on-tertiary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "surface-variant": "#e9e1df",
+                    "secondary-fixed-dim": "#e9c176",
+                    "outline": "#827470",
+                    "inverse-primary": "#e7bdb1",
+                    "surface-container-highest": "#e9e1df",
+                    "background": "#fff8f6",
+                    "surface-container": "#f4ecea",
+                    "primary-fixed-dim": "#e7bdb1",
+                    "surface-bright": "#fff8f6",
+                    "on-primary-fixed-variant": "#5d4037",
+                    "surface": "#fff8f6",
+                    "on-background": "#1e1b1a",
+                    "primary": "#442a22",
+                    "inverse-surface": "#33302e",
+                    "on-tertiary-container": "#a0bab7"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-mobile": "20px",
+                    "gutter": "24px",
+                    "section-gap": "80px",
+                    "base": "8px",
+                    "margin-desktop": "64px",
+                    "container-max": "1200px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Playfair Display"],
+                    "body-md": ["Montserrat"],
+                    "headline-md": ["Playfair Display"],
+                    "body-lg": ["Montserrat"],
+                    "headline-lg": ["Playfair Display"],
+                    "label-md": ["Montserrat"],
+                    "label-sm": ["Montserrat"],
+                    "headline-display": ["Playfair Display"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["28px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                    "headline-display": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .masonry-grid {
+            column-count: 1;
+            column-gap: 24px;
+        }
+        @media (min-width: 768px) {
+            .masonry-grid {
+                column-count: 2;
+            }
+        }
+        @media (min-width: 1024px) {
+            .masonry-grid {
+                column-count: 3;
+            }
+        }
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 24px;
+        }
+        .gallery-image-wrapper {
+            position: relative;
+            overflow: hidden;
+            border-radius: 0.75rem;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .gallery-image-wrapper:hover .overlay {
+            opacity: 1;
+        }
+        .gallery-image-wrapper:hover img {
+            transform: scale(1.05);
+        }
+        .overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(68, 42, 34, 0.8), transparent);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            display: flex;
+            align-items: flex-end;
+            padding: 24px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-secondary-container selection:text-on-secondary-container">
+<!-- Top Navigation Bar -->
+<nav class="fixed top-0 w-full z-50 bg-surface/95 backdrop-blur-md shadow-sm h-20">
+<div class="max-w-[1200px] mx-auto px-margin-mobile md:px-margin-desktop flex justify-between items-center h-full">
+<a class="font-headline-md text-headline-md text-primary font-bold" href="Home.html">California Bakery</a>
+<div class="hidden md:flex gap-8 items-center">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors duration-300" href="Home.html">Home</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors duration-300" href="About.html">About</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors duration-300" href="Menu.html">Menu</a>
+<a class="font-body-md text-body-md text-primary font-bold border-b-2 border-secondary hover:text-secondary transition-colors duration-300" href="Gallery.html">Gallery</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors duration-300" href="Contact.html">Contact</a>
+</div>
+<div class="flex items-center gap-4">
+<a class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors" href="Cart.html">shopping_bag</a>
+<a class="bg-primary text-on-primary px-6 py-2.5 rounded-full font-label-md hover:scale-95 duration-200 transition-transform shadow-md" href="Ordernow.html">Order Now</a>
+</div>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="pt-32 pb-section-gap">
+<div class="max-w-[1200px] mx-auto px-margin-mobile md:px-margin-desktop">
+<!-- Header Section -->
+<header class="mb-16 text-center max-w-2xl mx-auto">
+<span class="font-label-md text-secondary tracking-widest uppercase mb-4 block">Visual Artisanship</span>
+<h1 class="font-headline-display text-headline-display text-primary mb-6">The Gallery</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+                    A curated collection of our daily crafts, captured in the warm light of our sun-drenched studio.
+                </p>
+</header>
+<!-- Baker's Note (Specialty Component) -->
+<div class="mb-12 flex justify-center">
+<div class="bg-surface-container-low p-6 md:p-8 rounded-xl border border-outline-variant/30 rotate-1 shadow-sm max-w-lg text-center relative">
+<div class="absolute -top-4 -left-4 bg-secondary text-on-secondary p-2 rounded-full shadow-md">
+<span class="material-symbols-outlined text-sm">auto_awesome</span>
+</div>
+<p class="italic font-headline-md text-primary opacity-80 leading-relaxed">
+                        "Freshly baked memories, one batch at a time."
+                    </p>
+<p class="mt-2 font-label-sm text-secondary">— Our Head Baker</p>
+</div>
+</div>
+<!-- Masonry Gallery Grid -->
+<div class="masonry-grid">
+<!-- Item 1: Sourdough -->
+<div class="masonry-item">
+<div class="gallery-image-wrapper group cursor-pointer shadow-md">
+<img class="w-full object-cover transition-transform duration-700" data-alt="A macro close-up of a rustic, freshly sliced sourdough bread loaf on a light wooden table. The golden-brown crust shows intricate scoring patterns and flour dustings, while the soft, airy interior reveals large pockets. Warm morning sunlight streams from the side, highlighting the tactile texture and artisanal craft in a minimalist, airy kitchen setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA94epnhq8n3UQA-OK_hEwz7tQpdqZgxTy_eQJJantv6BPwt_nqg41e9ac_5Z_DqyNGQJJOC3iawIaJf8lG5FyU9j4Co1S4IIRW-ozYmOOGbpga7UDWQeIGRlQOyrjoJTHrf41OqVrTZx3fDrpiGOreJvXIurt4XvSSWo1TAGyKYtalL1YFPni7U1dQfluuEesZjKReSH0LfSKhTbX9g8xA2H9vgTohqzsY40gg75c-H4_019G5l0wQYg"/>
+<div class="overlay">
+<div>
+<h3 class="font-headline-md text-white">Classic Sourdough</h3>
+<p class="font-label-sm text-on-primary-container">Slow-fermented for 24 hours</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Item 2: Latte Art -->
+<div class="masonry-item">
+<div class="gallery-image-wrapper group cursor-pointer shadow-md">
+<img class="w-full object-cover transition-transform duration-700" data-alt="An overhead view of a ceramic cup filled with creamy latte art in the shape of a delicate rosetta. The cup sits on a textured linen napkin next to a small saucer of brown sugar. The lighting is soft and diffused, creating a serene, high-end cafe aesthetic with warm beige and deep espresso tones, emphasizing a moment of slow living." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUjMy6izXVg1e2IYL8kySAg5BKAneMAyH1k-fb_xQXM0zNASVp_cJagJfZKBIkYbog6mQM4ET1NextwIXNqYUB1YzcriuHWFkyKfn6eQzWE9xIg3i8fWXoZBZcIr0760NNNktMdt2Zmsz0v-e1vwBnHDjaTgej2K4QwW8Neced0jZODRPQkVLNuKIR2EjTlyILRYigTrq3JFseX8u5LJJVpS3HpDYeD8k_X0xWC4QEFE6Nut6euJC0TA"/>
+<div class="overlay">
+<div>
+<h3 class="font-headline-md text-white">Morning Brew</h3>
+<p class="font-label-sm text-on-primary-container">Ethically sourced espresso</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Item 3: Glazed Donuts -->
+<div class="masonry-item">
+<div class="gallery-image-wrapper group cursor-pointer shadow-md">
+<img class="w-full object-cover transition-transform duration-700" data-alt="A detailed shot of a stack of three artisanal glazed donuts topped with organic edible flowers and a light vanilla bean drizzle. The donuts are perfectly golden and fluffy, arranged on a minimalist white ceramic plate. The background is a soft cream color, bathed in golden hour light that makes the glaze shimmer and feel incredibly appetizing and luxurious." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFfEDDj-0t4u8rGs1YEkE7zUs7e5wxWCPl_taZg97a3Z7FaSTtBMwQWtU92k5up_kPv7O9RlVrJhpmcQ2FC2u2LB9cgQrQZ7ruVriyAPtrJaX-RcaFrItnFr7Vs7TtNpvx17A5raL0K3qF-2BBP4Vrx0SnM9Ge1d-r-rnNU7-r85iExYGXjpGLvJyKGZFgr2ZyNZ7ZA0bwNuKAdO_ho6YqCqGdZct2eSUIHzX3CpPGJHT-uqTP5UNVqw"/>
+<div class="overlay">
+<div>
+<h3 class="font-headline-md text-white">Botanical Donuts</h3>
+<p class="font-label-sm text-on-primary-container">Infused with Madagascar vanilla</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Item 4: Storefront -->
+<div class="masonry-item">
+<div class="gallery-image-wrapper group cursor-pointer shadow-md">
+<img class="w-full object-cover transition-transform duration-700" data-alt="The exterior of the California Bakery at dusk, featuring a minimalist warm wood facade and large glass windows. Soft warm light glows from the interior, revealing cozy wooden seating and shelves of bread. The overall mood is welcoming and sophisticated, with a clean architectural design that blends artisanal charm with modern minimalism under a soft twilight sky." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZBLHn8zhVINgjWNchZipnXTALRQL3k25enc1CtpiJ-PYv2MHmfIYOBphlbGZcI9xSyzuaywhHxCSd9WH2eE8AAxp24AMAU10OsmQ2Ze1BKwKyD8iMAyAGTBSe1TUYya2SasdCQ2Iiu6j1qiECwttnBgbuNBzJJ2VpLoDtg25IMA9lE__YvR5JJGAvI9J3W9EfYieyp5dpDhoFK0cpQ970RloyoqYeTdzW3h2DTAIfBY7H32SViw1XzQ"/>
+<div class="overlay">
+<div>
+<h3 class="font-headline-md text-white">The Bakery</h3>
+<p class="font-label-sm text-on-primary-container">Our sun-drenched sanctuary</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Item 5: Pastry Preparation -->
+<div class="masonry-item">
+<div class="gallery-image-wrapper group cursor-pointer shadow-md">
+<img class="w-full object-cover transition-transform duration-700" data-alt="A close-up shot of a baker's hands dusting flour over a row of perfectly shaped croissants on a marble countertop. The scene is captured in motion, with a fine mist of flour suspended in the air. The lighting is dramatic yet soft, highlighting the craftsmanship and the tactile, organic nature of the baking process in a high-end kitchen environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxQ8ixW8NvwTtGiwf8L4sMhhzl3FymOUwZXQsXwC3eicsbLBDrom8aF13C2f62IfOGjSuo6CA8A6KxGx57iBxNe3_CxPT_blytqjXZjVrv2GIyWsQx06kcQipFLBmfLDiHFS6_-4R_G4xxzxLQGtWSRoQvAT0FKE8-Rx3jePAy2bg6SvG5HbvlRyyyEq4ztnXX2ZpbAxnaVR-zlk2ISAmt7kBuN0fpwwhk-V-SODIDL7aGTZIdcSchVw"/>
+<div class="overlay">
+<div>
+<h3 class="font-headline-md text-white">Handcrafted</h3>
+<p class="font-label-sm text-on-primary-container">Made fresh every morning</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Item 6: Tart Close-up -->
+<div class="masonry-item">
+<div class="gallery-image-wrapper group cursor-pointer shadow-md">
+<img class="w-full object-cover transition-transform duration-700" data-alt="A macro photography shot of a seasonal fruit tart featuring vibrant raspberries and blueberries nestled in a rich pastry cream. The buttery crust is golden and flaky, and a sprig of mint adds a touch of green. The composition is clean and focused, using a warm color palette that emphasizes the freshness and high-quality organic ingredients of the bakery." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBAS_olQaQzXrwpe59AYIdArXzFDz7UzggHUspWhpenBgAndPcHr5WhYhRjGl490Cw8Pk8NLIon17EFG-ZTiAlQow59jDE6QqEnBKyf5cwfshSgPwJ8j67Ic7APRkZ-kEbUJAJIlAT-5Be9P0SlDAOveyfaNenK3FmSRzy_lEV0zp086vtlqFsdpX4jGrKL3Y8AvKJ3mSCCRmx_5t8tK3sx3aN7cVxvlNRVmFSIT2pwa53Ez-ZJITorgw"/>
+<div class="overlay">
+<div>
+<h3 class="font-headline-md text-white">Seasonal Tart</h3>
+<p class="font-label-sm text-on-primary-container">Local organic berries</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Load More / CTA -->
+<div class="mt-16 text-center">
+<button class="border border-secondary text-secondary px-8 py-3 rounded-full font-label-md hover:bg-secondary hover:text-on-secondary transition-all duration-300">
+                    View More Moments
+                </button>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-high border-t border-outline-variant">
+<div class="max-w-[1200px] mx-auto px-margin-mobile md:px-margin-desktop py-section-gap grid grid-cols-1 md:grid-cols-4 gap-gutter">
+<div class="col-span-1 md:col-span-1">
+<a class="font-headline-lg text-headline-lg text-primary mb-6 block" href="#">California Bakery</a>
+<p class="text-on-surface-variant mb-6 font-body-md">Artisanal Craft, Modern Sophistication. Serving the community since 1994.</p>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-full border border-outline flex items-center justify-center hover:bg-primary hover:text-white transition-all" href="#">
+<span class="material-symbols-outlined text-sm">qr_code_2</span>
+</a>
+<a class="w-10 h-10 rounded-full border border-outline flex items-center justify-center hover:bg-primary hover:text-white transition-all" href="#">
+<span class="material-symbols-outlined text-sm">camera</span>
+</a>
+</div>
+</div>
+<div>
+<h4 class="font-label-md text-primary mb-6 uppercase tracking-widest">Links</h4>
+<ul class="space-y-4">
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Service</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Shipping Info</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Careers</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-md text-primary mb-6 uppercase tracking-widest">Hours</h4>
+<ul class="space-y-2 text-on-surface-variant">
+<li class="flex justify-between"><span>Mon - Fri</span> <span>7:00 - 18:00</span></li>
+<li class="flex justify-between"><span>Saturday</span> <span>8:00 - 17:00</span></li>
+<li class="flex justify-between"><span>Sunday</span> <span>8:00 - 15:00</span></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-md text-primary mb-6 uppercase tracking-widest">Location</h4>
+<p class="text-on-surface-variant mb-4">124 Baker Street, <br/>Los Angeles, CA 90210</p>
+<div class="h-32 w-full rounded-lg bg-surface-container overflow-hidden">
+<div class="w-full h-full bg-cover bg-center grayscale opacity-60" data-location="Los Angeles" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCZHrBM8nzs7arqH4gCodF8A0C1mPS2TGRzy-3Q54ALiAsD9s89htV4gBllk4SpNUb3o8g9w5XsVmVyxQjB3ow3lwzI90gRT8fPrTha2ZEMuHD6iozelmF2_bGrUDxtdKNJAS5e4DdG5ad-3W1KkUOBxmDQgzRGdx4acSlXfH5Qa8speeNyP1uPSDncYoU5uoc3Hm7-IslzLB14borTGdkGJwB0OLvgByKL0b_eTWMp7rHC0x6Q4fcMYQ')"></div>
+</div>
+</div>
+</div>
+<div class="max-w-[1200px] mx-auto px-margin-mobile md:px-margin-desktop py-8 border-t border-outline-variant/30 text-center text-on-surface-variant text-sm">
+            © 2024 California Bakery. Artisanal Craft, Modern Sophistication.
+        </div>
+</footer>
+<script>
+        // Simple scroll reveal interaction
+        document.addEventListener('DOMContentLoaded', () => {
+            const observerOptions = {
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('opacity-100', 'translate-y-0');
+                        entry.target.classList.remove('opacity-0', 'translate-y-10');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('section').forEach(section => {
+                section.classList.add('transition-all', 'duration-1000', 'opacity-0', 'translate-y-10');
+                observer.observe(section);
+            });
+        });
+    </script>
+</body></html>

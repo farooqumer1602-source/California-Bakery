@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Contact Us | California Bakery</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&amp;family=Montserrat:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-fixed-variant": "#334b49",
+                    "on-secondary-fixed-variant": "#5d4201",
+                    "secondary": "#775a19",
+                    "inverse-on-surface": "#f7efed",
+                    "tertiary-fixed": "#cde8e5",
+                    "primary-fixed": "#ffdbd0",
+                    "on-surface-variant": "#504441",
+                    "tertiary-fixed-dim": "#b1ccc9",
+                    "surface-tint": "#77574d",
+                    "on-secondary-fixed": "#261900",
+                    "surface-container-lowest": "#ffffff",
+                    "outline-variant": "#d4c3be",
+                    "surface-container-low": "#faf2f0",
+                    "surface-container-high": "#efe6e4",
+                    "on-secondary-container": "#785a1a",
+                    "error-container": "#ffdad6",
+                    "on-secondary": "#ffffff",
+                    "on-surface": "#1e1b1a",
+                    "secondary-fixed": "#ffdea5",
+                    "secondary-container": "#fed488",
+                    "on-tertiary-fixed": "#061f1e",
+                    "on-primary-fixed": "#2c160e",
+                    "tertiary-container": "#334b49",
+                    "tertiary": "#1c3433",
+                    "on-error": "#ffffff",
+                    "primary-container": "#5d4037",
+                    "on-primary": "#ffffff",
+                    "on-primary-container": "#d4ada1",
+                    "surface-dim": "#e0d8d6",
+                    "error": "#ba1a1a",
+                    "on-tertiary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "surface-variant": "#e9e1df",
+                    "secondary-fixed-dim": "#e9c176",
+                    "outline": "#827470",
+                    "inverse-primary": "#e7bdb1",
+                    "surface-container-highest": "#e9e1df",
+                    "background": "#fff8f6",
+                    "surface-container": "#f4ecea",
+                    "primary-fixed-dim": "#e7bdb1",
+                    "surface-bright": "#fff8f6",
+                    "on-primary-fixed-variant": "#5d4037",
+                    "surface": "#fff8f6",
+                    "on-background": "#1e1b1a",
+                    "primary": "#442a22",
+                    "inverse-surface": "#33302e",
+                    "on-tertiary-container": "#a0bab7"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-mobile": "20px",
+                    "gutter": "24px",
+                    "section-gap": "80px",
+                    "base": "8px",
+                    "margin-desktop": "64px",
+                    "container-max": "1200px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Playfair Display"],
+                    "body-md": ["Montserrat"],
+                    "headline-md": ["Playfair Display"],
+                    "body-lg": ["Montserrat"],
+                    "headline-lg": ["Playfair Display"],
+                    "label-md": ["Montserrat"],
+                    "label-sm": ["Montserrat"],
+                    "headline-display": ["Playfair Display"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["28px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                    "headline-display": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .bento-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .bento-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px -10px rgba(93, 64, 55, 0.15);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary-fixed-dim selection:text-primary">
+<!-- Top Navigation Bar -->
+<nav class="fixed top-0 w-full z-50 bg-surface/95 backdrop-blur-md shadow-sm h-20">
+<div class="max-w-[1200px] mx-auto px-margin-mobile md:px-margin-desktop flex justify-between items-center h-full">
+<a class="font-headline-md text-headline-md text-primary font-bold" href="Home.html">California Bakery</a>
+<div class="hidden md:flex gap-8 items-center">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors duration-300" href="Home.html">Home</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors duration-300" href="About.html">About</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors duration-300" href="Menu.html">Menu</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors duration-300" href="Gallery.html">Gallery</a>
+<a class="font-body-md text-body-md text-primary font-bold border-b-2 border-secondary hover:text-secondary transition-colors duration-300" href="Contact.html">Contact</a>
+</div>
+<div class="flex items-center gap-4">
+<a class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors" href="Cart.html">shopping_bag</a>
+<a class="bg-primary text-on-primary px-6 py-2.5 rounded-full font-label-md hover:scale-95 duration-200 transition-transform shadow-md" href="Ordernow.html">Order Now</a>
+</div>
+</div>
+</nav>
+<main class="pt-32 pb-section-gap">
+<div class="max-w-[1200px] mx-auto px-margin-mobile md:px-margin-desktop">
+<!-- Hero Header -->
+<header class="text-center mb-16">
+<h1 class="font-headline-display text-headline-display text-primary mb-4">Visit Us</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">
+                    Experience the warmth of artisanal baking in the heart of the Golden State. We'd love to welcome you to our sun-drenched café.
+                </p>
+</header>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Map Section -->
+<section class="md:col-span-8 bg-surface-container-low rounded-xl overflow-hidden bento-card border border-outline-variant/30 min-h-[400px]">
+<div class="w-full h-full relative">
+<div class="absolute inset-0 bg-surface-dim/20 pointer-events-none"></div>
+<img alt="Map showing California Bakery location" class="w-full h-full object-cover grayscale-[0.2] contrast-[0.9]" data-location="Santa Monica, California" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtwgFmnHp-zgKkEAB1bLD3hHp4BLWKPAp1Y_mBake6veTIq5MREP1yJ7E8odq4--dDeljXdhaJuyM4jMBOFZt-NPLCLog9an-kUU115J_2-7Kfyid1stdVwip-gG2sRyM70uSnoT_F4SbIsxtjAJBIl_qj4-83VhBmqif73lA9ocZRReukbw2EYF7183d5_0SYshb973oe1Qg9C2AgUPC2lOIs0XzlPPdshYNSwntj0U2e8o6-cc-FIw"/>
+<div class="absolute bottom-6 left-6 bg-surface/90 backdrop-blur-md p-6 rounded-lg shadow-lg border border-outline-variant/40 max-w-xs">
+<h3 class="font-headline-md text-headline-md text-primary mb-2">Our Flagship</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">1200 Ocean Ave,<br/>Santa Monica, CA 90401</p>
+</div>
+</div>
+</section>
+<!-- Business Hours Section -->
+<aside class="md:col-span-4 bg-surface-container-high rounded-xl p-8 bento-card border border-outline-variant/30 flex flex-col justify-center">
+<div class="flex items-center gap-3 mb-8">
+<span class="material-symbols-outlined text-secondary text-3xl">schedule</span>
+<h2 class="font-headline-md text-headline-md text-primary">Baking Hours</h2>
+</div>
+<ul class="space-y-4">
+<li class="flex justify-between items-center border-b border-outline-variant/20 pb-2">
+<span class="font-label-md text-label-md text-on-surface">Monday - Friday</span>
+<span class="font-body-md text-body-md text-secondary">7:00 AM - 6:00 PM</span>
+</li>
+<li class="flex justify-between items-center border-b border-outline-variant/20 pb-2">
+<span class="font-label-md text-label-md text-on-surface">Saturday</span>
+<span class="font-body-md text-body-md text-secondary">8:00 AM - 7:00 PM</span>
+</li>
+<li class="flex justify-between items-center border-b border-outline-variant/20 pb-2">
+<span class="font-label-md text-label-md text-on-surface">Sunday</span>
+<span class="font-body-md text-body-md text-secondary">8:00 AM - 4:00 PM</span>
+</li>
+</ul>
+<div class="mt-8 p-4 bg-primary-fixed rounded-lg border border-on-primary-fixed-variant/10">
+<p class="font-label-sm text-label-sm text-on-primary-fixed-variant italic text-center">
+                            "The best dough rises with the morning sun." — The Baker’s Note
+                        </p>
+</div>
+</aside>
+<!-- Contact Info Section -->
+<section class="md:col-span-4 bg-surface-container-low rounded-xl p-8 bento-card border border-outline-variant/30">
+<h2 class="font-headline-md text-headline-md text-primary mb-8">Get in Touch</h2>
+<div class="space-y-8">
+<div class="flex items-start gap-4">
+<div class="bg-secondary-container p-3 rounded-full">
+<span class="material-symbols-outlined text-on-secondary-container">call</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-primary">Phone</p>
+<p class="font-body-md text-body-md text-on-surface-variant">(310) 555-0123</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<div class="bg-secondary-container p-3 rounded-full">
+<span class="material-symbols-outlined text-on-secondary-container">mail</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-primary">Email</p>
+<p class="font-body-md text-body-md text-on-surface-variant">hello@californiabakery.com</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<div class="bg-secondary-container p-3 rounded-full">
+<span class="material-symbols-outlined text-on-secondary-container">share</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-primary">Socials</p>
+<div class="flex gap-4 mt-2">
+<a class="text-secondary hover:text-primary transition-colors" href="#">@calibakery</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Contact Form Section -->
+<section class="md:col-span-8 bg-white rounded-xl p-8 bento-card border border-outline-variant/30 relative overflow-hidden">
+<!-- Subtle organic texture decoration -->
+<div class="absolute top-0 right-0 w-32 h-32 opacity-5 pointer-events-none">
+<img class="w-full h-full object-cover" data-alt="A macro photography shot of spilled artisanal flour on a dark wood surface, creating organic white textures and soft shadows. The lighting is warm and golden, reflecting the premium bakery aesthetic with a focus on tactile ingredients and handcrafted quality." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCKPa95ydzv2FrM2bIJsyPlyEJJD6iTcqvS9qtTq17FmmXQl_Pf2U5jJTBLVhP-2xzT2cqglOscbvcnmleTGp8CJUaLeiGMak87ASRfNrDyP7zqtmsqmO6KKu2jmmHqtpIJ4caeItJSNkq6bxIEXjJjpaky0TfadiRllUTf-usZp9nuSPulmmu_zz7ZeDoUJDeKMBT_oOeVHqpWdJvM3lsvQoHTb8RrKIN0iHp_NgUDl6SiMHmupQBIZw"/>
+</div>
+<h2 class="font-headline-md text-headline-md text-primary mb-6">Send us a Message</h2>
+<form class="grid grid-cols-1 md:grid-cols-2 gap-6" id="contactForm">
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-on-surface-variant">Your Name</label>
+<input class="w-full bg-surface-bright border-0 border-b border-outline-variant focus:border-secondary focus:ring-0 transition-colors font-body-md p-3" placeholder="Jane Doe" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-on-surface-variant">Email Address</label>
+<input class="w-full bg-surface-bright border-0 border-b border-outline-variant focus:border-secondary focus:ring-0 transition-colors font-body-md p-3" placeholder="jane@example.com" type="email"/>
+</div>
+<div class="md:col-span-2 space-y-2">
+<label class="font-label-md text-label-md text-on-surface-variant">Message</label>
+<textarea class="w-full bg-surface-bright border-0 border-b border-outline-variant focus:border-secondary focus:ring-0 transition-colors font-body-md p-3 resize-none" placeholder="How can we help you?" rows="4"></textarea>
+</div>
+<div class="md:col-span-2 flex justify-end mt-4">
+<button class="bg-primary text-on-primary px-10 py-4 rounded-full font-label-md hover:bg-primary/90 transition-all shadow-md active:scale-95 group flex items-center gap-2" type="submit">
+                                Send Message
+                                <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">send</span>
+</button>
+</div>
+</form>
+</section>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-high border-t border-outline-variant">
+<div class="max-w-[1200px] mx-auto px-margin-mobile md:px-margin-desktop py-section-gap grid grid-cols-1 md:grid-cols-4 gap-gutter">
+<div class="col-span-1 md:col-span-1">
+<a class="font-headline-lg text-headline-lg text-primary mb-6 block" href="#">California Bakery</a>
+<p class="text-on-surface-variant mb-6 font-body-md">Artisanal Craft, Modern Sophistication. Serving the community since 1994.</p>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-full border border-outline flex items-center justify-center hover:bg-primary hover:text-white transition-all" href="#">
+<span class="material-symbols-outlined text-sm">qr_code_2</span>
+</a>
+<a class="w-10 h-10 rounded-full border border-outline flex items-center justify-center hover:bg-primary hover:text-white transition-all" href="#">
+<span class="material-symbols-outlined text-sm">camera</span>
+</a>
+</div>
+</div>
+<div>
+<h4 class="font-label-md text-primary mb-6 uppercase tracking-widest">Links</h4>
+<ul class="space-y-4">
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Service</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Shipping Info</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Careers</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-md text-primary mb-6 uppercase tracking-widest">Hours</h4>
+<ul class="space-y-2 text-on-surface-variant">
+<li class="flex justify-between"><span>Mon - Fri</span> <span>7:00 - 18:00</span></li>
+<li class="flex justify-between"><span>Saturday</span> <span>8:00 - 17:00</span></li>
+<li class="flex justify-between"><span>Sunday</span> <span>8:00 - 15:00</span></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-md text-primary mb-6 uppercase tracking-widest">Location</h4>
+<p class="text-on-surface-variant mb-4">124 Baker Street, <br/>Los Angeles, CA 90210</p>
+<div class="h-32 w-full rounded-lg bg-surface-container overflow-hidden">
+<div class="w-full h-full bg-cover bg-center grayscale opacity-60" data-location="Los Angeles" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCZHrBM8nzs7arqH4gCodF8A0C1mPS2TGRzy-3Q54ALiAsD9s89htV4gBllk4SpNUb3o8g9w5XsVmVyxQjB3ow3lwzI90gRT8fPrTha2ZEMuHD6iozelmF2_bGrUDxtdKNJAS5e4DdG5ad-3W1KkUOBxmDQgzRGdx4acSlXfH5Qa8speeNyP1uPSDncYoU5uoc3Hm7-IslzLB14borTGdkGJwB0OLvgByKL0b_eTWMp7rHC0x6Q4fcMYQ')"></div>
+</div>
+</div>
+</div>
+<div class="max-w-[1200px] mx-auto px-margin-mobile md:px-margin-desktop py-8 border-t border-outline-variant/30 text-center text-on-surface-variant text-sm">
+            © 2024 California Bakery. Artisanal Craft, Modern Sophistication.
+        </div>
+</footer>
+<script>
+        // Simple scroll reveal interaction
+        document.addEventListener('DOMContentLoaded', () => {
+            const observerOptions = {
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('opacity-100', 'translate-y-0');
+                        entry.target.classList.remove('opacity-0', 'translate-y-10');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('section').forEach(section => {
+                section.classList.add('transition-all', 'duration-1000', 'opacity-0', 'translate-y-10');
+                observer.observe(section);
+            });
+        });
+    </script>
+</body></html>
